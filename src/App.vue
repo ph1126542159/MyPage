@@ -7,7 +7,7 @@ import ProjectShowcase from './components/ProjectShowcase.vue'
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 const menuOpen = ref(false)
 const activeSection = ref('#hero')
-const resumeUrl = asset('resume/Peng-Hui-Resume.pdf')
+const resumeUrl = asset('resume/Peng-Hui-Resume.pdf?v=aa26795c0b')
 const selectedFeatured = ref('pro-m3')
 const showcaseProjects = ['pro-m3', 'codex', '3dcs', 'myblue'].map(id => featuredProjects.find(project => project.id === id))
 const syncFeaturedFromHash = () => {
