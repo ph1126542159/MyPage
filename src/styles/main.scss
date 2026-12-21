@@ -30,6 +30,20 @@ em { color: var(--accent); font-style: normal; }
 .menu-button { display: none; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text); }
 .mobile-nav { display: none; }
 .hero { padding-top: 76px; }
+.resume-profile {
+  padding-block: 32px;
+  border-bottom: 1px solid var(--line);
+
+  h2 { font-size: 21px; font-weight: 600; }
+  dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 16px; margin-top: 22px; }
+  dt { color: var(--muted); font-size: 13px; }
+  dd { margin: 5px 0 0; font-size: 16px; font-weight: 500; }
+
+  @media (max-width: 720px) {
+    dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    dd { font-size: 15px; }
+  }
+}
 .hero-grid { display: grid; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr); gap: 80px; align-items: center; padding-block: 76px; }
 .hero-copy { min-width: 0; }
 .hero h1 { margin: 23px 0; font-size: clamp(42px,4.5vw,62px); line-height: 1.18; letter-spacing: -.055em; font-weight: 600; }

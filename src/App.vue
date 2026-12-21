@@ -23,8 +23,22 @@ const selectFeatured = (id) => {
 }
 
 const navItems = [
-  ['首页', '#hero'], ['代表作品', '#ai-projects'], ['工程实践', '#projects'],
+  ['首页', '#hero'], ['个人信息', '#about'], ['代表作品', '#ai-projects'], ['工程实践', '#projects'],
   ['技术能力', '#capability'], ['联系我', '#contact'],
+]
+const profileItems = [
+  ['姓名', siteContent.hero.name],
+  ['性别', '男'],
+  ['年龄', '37 岁'],
+  ['身高', '172 cm'],
+  ['工作经验', '13 年以上'],
+  ['最高学历', siteContent.education.degree],
+  ['求职状态', '在职，考虑新机会'],
+  ['目前工作地点', siteContent.hero.location],
+  ['期望工作地点', '上海、苏州、杭州、无锡'],
+  ['可到岗时间', '随时到岗'],
+  ['婚育情况', '未婚'],
+  ['户籍', '苏州'],
 ]
 const proofItems = [
   ['13+', '年工程经验'], ['C++ / Qt', '系统与桌面应用'],
@@ -102,7 +116,16 @@ onUnmounted(() => {
           </div>
           <figure class="hero-profile"><div class="profile-topline"><span>Peng Hui / 彭辉</span><v-icon icon="mdi-arrow-top-right" /></div><img class="hero-portrait" :src="asset('media/photos/profile-formal-cutout.png')" alt="彭辉正式形象照" /><figcaption class="hero-identity"><div><strong>专注工程落地</strong><span>连接软件、硬件与真实世界</span></div><span class="profile-index">01 / PROFILE</span></figcaption></figure>
         </div>
-        <div id="about" class="proof-rail"><div class="proof-grid page-width"><div v-for="item in proofItems" :key="item[0]" class="proof-item"><strong>{{ item[0] }}</strong><span>{{ item[1] }}</span></div></div></div>
+        <div class="proof-rail"><div class="proof-grid page-width"><div v-for="item in proofItems" :key="item[0]" class="proof-item"><strong>{{ item[0] }}</strong><span>{{ item[1] }}</span></div></div></div>
+        <section id="about" class="resume-profile page-width" aria-labelledby="profile-title">
+          <h2 id="profile-title">个人信息</h2>
+          <dl>
+            <div v-for="[label, value] in profileItems" :key="label">
+              <dt>{{ label }}</dt>
+              <dd>{{ value }}</dd>
+            </div>
+          </dl>
+        </section>
       </section>
 
       <section id="ai-projects" class="featured-section"><div class="page-width">
