@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>彭辉个人主页已迁移</title>
+    <noscript><meta http-equiv="refresh" content="0;url=http://153.37.227.34:29469/"></noscript>
+  </head>
+  <body>
+    <p>彭辉的个人主页已迁移。如果没有自动跳转，请<a id="home" href="http://153.37.227.34:29469/">访问新主页</a>。</p>
+    <script>
+      const home = document.getElementById('home')
+      home.hash = location.hash
+      location.replace(home.href)
+    </script>
+  </body>
+</html>
