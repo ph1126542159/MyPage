@@ -45,8 +45,12 @@ jobs:
       - name: Build site
         run: npm run build
 
-      - name: Redirect the Pages homepage and keep existing download links
-        run: cp .github/pages-redirect.html dist/index.html
+      - name: Check the Pages app and same-origin resume before publishing
+        run: |
+          test -s dist/resume/Peng-Hui-Resume.pdf
+          grep -Fq 'id="app"' dist/index.html
+          grep -Fq "${VITE_BASE_PATH}assets/" dist/index.html
+          head -c 5 dist/resume/Peng-Hui-Resume.pdf | grep -q '^%PDF-'
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

@@ -40,6 +40,8 @@ npm run build
 
 ### GitHub Pages
 
+公开主页为 [https://ph1126542159.github.io/MyPage/](https://ph1126542159.github.io/MyPage/)，由 Pages 强制使用 HTTPS。首页直接部署 Vite 构建产物，简历从同一站点的 [resume/Peng-Hui-Resume.pdf](https://ph1126542159.github.io/MyPage/resume/Peng-Hui-Resume.pdf) 下载。更新 PDF 后请同步更新 `src/App.vue` 中的版本号（文件 SHA-256 前 10 位）。
+
 工作流位于 `.github/workflows/deploy.yml`，推送到 `main` 后会自动发布。
 
 发布地址策略：

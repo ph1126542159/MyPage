@@ -1,26 +1,12 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
 import { siteContent } from './data/siteContent'
-import { featuredProjects } from './data/featuredProjects'
-import ProjectShowcase from './components/ProjectShowcase.vue'
+import FeaturedCarousel from './components/FeaturedCarousel.vue'
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`
 const menuOpen = ref(false)
 const activeSection = ref('#hero')
-const resumeUrl = asset('resume/Peng-Hui-Resume.pdf?v=aa26795c0b')
-const selectedFeatured = ref('pro-m3')
-const showcaseProjects = ['pro-m3', 'codex', '3dcs', 'myblue'].map(id => featuredProjects.find(project => project.id === id))
-const syncFeaturedFromHash = () => {
-  const id = window.location.hash.replace('#project-', '')
-  if (showcaseProjects.some(project => project.id === id)) {
-    selectedFeatured.value = id
-    requestAnimationFrame(() => document.getElementById(`project-${id}`)?.scrollIntoView())
-  }
-}
-const selectFeatured = (id) => {
-  selectedFeatured.value = id
-  window.history.replaceState(null, '', `#project-${id}`)
-}
+const resumeUrl = asset('resume/Peng-Hui-Resume.pdf?v=ead9d4007e')
 
 const navItems = [
   ['首页', '#hero'], ['个人信息', '#about'], ['代表作品', '#ai-projects'], ['工程实践', '#projects'],
@@ -78,13 +64,10 @@ const updateActiveSection = () => {
   })
 }
 onMounted(() => {
-  window.addEventListener('hashchange', syncFeaturedFromHash)
-  syncFeaturedFromHash()
   window.addEventListener('scroll', updateActiveSection, { passive: true })
   updateActiveSection()
 })
 onUnmounted(() => {
-  window.removeEventListener('hashchange', syncFeaturedFromHash)
   window.removeEventListener('scroll', updateActiveSection)
   cancelAnimationFrame(scrollFrame)
 })
@@ -128,14 +111,10 @@ onUnmounted(() => {
         </section>
       </section>
 
-      <section id="ai-projects" class="featured-section"><div class="page-width">
-        <header class="featured-section-heading"><div><p class="kicker">Selected Products</p><h2>用作品，说明实现能力。</h2><p>从机器人系统到 AI 工具与工业软件，选择一个项目查看。</p></div></header>
-        <nav class="product-selector" aria-label="代表作品切换"><button v-for="project in showcaseProjects" :key="project.id" type="button" :aria-pressed="selectedFeatured === project.id" :aria-controls="`project-${project.id}`" :class="{ selected: selectedFeatured === project.id }" @click="selectFeatured(project.id)"><strong>{{ project.displayName || project.name }}</strong><span>{{ project.category }}</span></button></nav>
-        <ProjectShowcase v-for="project in showcaseProjects" v-show="selectedFeatured === project.id" :key="project.id" :project="project" />
-      </div></section>
+      <FeaturedCarousel />
 
       <section id="projects" class="projects-section"><div class="page-width">
-        <header class="section-heading"><div><p class="kicker">Engineering Experience</p><h2>软件之外，还有现场。</h2></div><a :href="resumeUrl" download>完整经历见简历 <v-icon icon="mdi-arrow-down" /></a></header>
+        <header class="section-heading"><div><p class="kicker">Engineering Experience</p><h2>软件之外，还有现场。</h2></div><a :href="resumeUrl" download="彭辉-机器人系统软件-简历.pdf">完整经历见简历 <v-icon icon="mdi-arrow-down" /></a></header>
         <article v-for="project in projects" :id="`project-${project.number}`" :key="project.number" class="project-row" :class="`project-${project.number}`">
           <div class="project-number">{{ project.number }}</div>
           <div class="project-copy"><p class="project-eyebrow">{{ project.eyebrow }}</p><h3>{{ project.title }}</h3><p>{{ project.summary }}</p>
